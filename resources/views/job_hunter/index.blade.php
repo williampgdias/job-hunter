@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Job Hunter AI 🎯</title>
+    @vite(['resources/css/app.css', 'resources/js/app.ts'])
+    <meta name="csrf-token" content="{{ csrf_token() }}">
+</head>
+
+<body class="bg-slate-100 min-h-screen py-10">
+    <div class="max-w-5xl mx-auto px-4">
+        <div class="flex justify-between items-center mb-10">
+            <div>
+                <h1 class="text-4xl font-extrabold text-slate-900">
+                    Job Hunter AI 🎯
+                </h1>
+                <p class="text-slate-600">
+                    Track jobs & generate cover letters instantly.
+                </p>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            <div class="lg:col-span-2 space-y-4">
+                <h2 class="text-xl font-bold text-slate-800 mb-4">My Applications</h2>
+
+                @if($applications->isEmpty())
+                <div class="bg-white p-8 rounded-xl shadow text-center text-slate-500">
+                    No jobs tracked yet. Use the form to start!
+                </div>
+                @else
+                @foreach($applications as $app)
+                <div class="bg-white p-6 rounded-xl shadow border-l-4 border-blue-500">
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <h3 class="text-xl font-bold text-slate-900">{{ $app->title }}</h3>
+                            <p class="text-blue-600 font-medium">{{ $app->company_name }}</p>
+                        </div>
+                        <span class="text-xs text-slate-400 bg-slate-100 px-2 py-1 rounded">
+                            {{ $app->created_at->diffForHumans() }}
+                        </span>
+                    </div>
+                    <div class="mt-4">
+                        <p class="text-sm text-slate-500 line-clamp-2">
+                            {{ $app->job_description }}
+                        </p>
+                    </div>
+                </div>
+                @endforeach
+                @endif
+            </div>
+
+            <div class="lg:col-span-1">
+                <div class="bg-white p-6 rounded-xl shadow stick top-10">
+                    <h3 class="text-lg font-bold text-slate-800 mb-4">Add New Opportunity</h3>
+
+                    <form id="addJobForm" class="space-y-4">
+                        <div>
+                            <label class="block text-sm font-medium text-slate-700">Job Title</label>
+                            <input type="text" id="title" class="w-full mt-1 rounded-md border-slate-300 bg-slate-50 p-2 border" placeholder="e.g. Senior Laravel Dev" required>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-slate-700">Company</label>
+                            <input type="text" id="company" class="w-full mt-1 rounded-md border-slate-300 bg-slate-50 p-2 border" placeholder="e.g. Google" required>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-slate-700">Job Description</label>
+                            <textarea id="description" rows="6" class="w-full mt-1 rounded-md border-slate-300 bg-slate-50 p-2 border text-sm" placeholder="Paste the job post here..." required></textarea>
+                        </div>
+                        <button type="submit" id="saveBtn" class="w-full bg-slate-900 text-white py-2 rounded-lg hover:bg-slate-800 transition font-medium">
+                            💾 Save Job
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>

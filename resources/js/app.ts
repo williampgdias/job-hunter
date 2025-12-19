@@ -98,3 +98,45 @@ generateBtns.forEach((btn) => {
         }
     });
 });
+
+// MODAL LOGIC
+const modal = document.getElementById("letterModal");
+const modalContent = document.getElementById("modalContent");
+const closeModalBtn = document.getElementById("closeModalBtn");
+const closeModalFooterBtn = document.getElementById("closeModalFooterBtn");
+const copyBtn = document.getElementById("copyBtn");
+
+const closeModal = () => {
+    modal?.classList.add("hidden");
+};
+
+// OPEN MODAL
+document.querySelectorAll(".view-letter-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+        const button = btn as HTMLButtonElement;
+        const id = button.dataset.id;
+
+        const contentDiv = document.getElementById(`letter-content-${id}`);
+
+        if (contentDiv && modal && modalContent) {
+            modalContent.innerText = contentDiv.innerText.trim();
+            modal.classList.remove("hidden");
+        }
+    });
+});
+
+closeModalBtn?.addEventListener("click", closeModal);
+closeModalFooterBtn?.addEventListener("click", closeModal);
+
+modal?.addEventListener("click", (e) => {
+    if (e.target === modal) closeModal();
+});
+
+copyBtn?.addEventListener("click", () => {
+    if (modalContent) {
+        navigator.clipboard.writeText(modalContent.innerText);
+        const originalText = copyBtn.innerText;
+        copyBtn.innerText = "✅ Copied!";
+        setTimeout(() => (copyBtn.innerText = originalText), 2000);
+    }
+});

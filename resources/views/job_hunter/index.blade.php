@@ -47,13 +47,21 @@
                             {{ $app->job_description }}
                         </p>
                     </div>
+                    <!-- BTNS STARTS -->
                     <div class="mt-4 flex gap-2">
                         <button class="text-sm bg-slate-100 text-slate-600 px-3 py-1 rounded cursor-not-allowed opacity-50">View Details</button>
 
                         @if($app->generated_letter)
-                        <button onclick="alert('Letter already generated!')" class="text-sm bg-green-100 text-green-700 px-3 py-1 rounded hover:bg-green-200 font-bold border border-green-200">
+                        <button
+                            data-id="{{ $app->id }}"
+                            class="view-letter-btn text-sm bg-green-100 text-green-700 px-3 py-1 rounded hover:bg-green-200 font-bold border border-green-200 flex items-center gap-1">
                             ✅ Letter Ready
                         </button>
+
+                        <div id="letter-content-{{ $app->id }}" class="hidden">
+                            {{ $app->generated_letter }}
+                        </div>
+
                         @else
                         <button
                             data-id="{{ $app->id }}"
@@ -62,6 +70,7 @@
                         </button>
                         @endif
                     </div>
+                    <!-- BTNS END -->
                 </div>
                 @endforeach
                 @endif
@@ -89,6 +98,33 @@
                         </button>
                     </form>
                 </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL -->
+    <div id="letterModal" class="fixed inset-0 bg-gray-900 bg-opacity-50 hidden flex items-center justify-center z-50 backdrop-blur-sm">
+        <div class="bg-white w-full max-w-2xl rounded-xl shadow-2xl overflow-hidden transform transition-all scale-100 p-0">
+
+            <div class="bg-slate-900 px-6 py-4 flex justify-between items-center">
+                <h3 class="text-white font-bold text-lg">📄 Generated Cover Letter</h3>
+                <button id="closeModalBtn" class="text-slate-400 hover:text-white transition">
+                    ✖
+                </button>
+            </div>
+
+            <div class="p-6 bg-slate-50 max-h-[70vh] overflow-y-auto">
+                <div id="modalContent" class="text-slate-700 whitespace-pre-wrap font-sans leading-relaxed text-sm">
+                </div>
+            </div>
+
+            <div class="px-6 py-4 bg-white border-t flex justify-end gap-2">
+                <button id="copyBtn" class="bg-blue-100 text-blue-700 px-4 py-2 rounded-lg hover:bg-blue-200 font-bold transition flex items-center gap-2">
+                    📋 Copy Text
+                </button>
+                <button id="closeModalFooterBtn" class="bg-slate-200 text-slate-700 px-4 py-2 rounded-lg hover:bg-slate-300 font-bold transition">
+                    Close
+                </button>
             </div>
         </div>
     </div>

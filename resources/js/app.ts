@@ -53,3 +53,48 @@ if (form) {
         }
     });
 }
+
+const generateBtns = document.querySelectorAll(".generate-btn");
+
+generateBtns.forEach((btn) => {
+    btn.addEventListener("click", async () => {
+        const button = btn as HTMLButtonElement;
+        const jobId = button.dataset.id;
+
+        if (!jobId) return;
+
+        const originalText = button.innerText;
+        button.disabled = true;
+        button.innerText = "🤖 Writing...";
+        button.classList.remove("bg-yellow-100", "text-yellow-700");
+        button.classList.add("bg-blue-100", "text-blue-700");
+
+        const csrfToken = document
+            .querySelector('meta[name="csrf-token"]')
+            ?.getAttribute("content");
+
+        try {
+            const response = await fetch(`/applications/${jobId}/generate`, {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                    Accept: "application/json",
+                    "X-CSRF-TOKEN": csrfToken || "",
+                },
+            });
+
+            if (response.ok) {
+                window.location.reload();
+            } else {
+                alert("AI failed to write the letter.");
+                button.innerText = originalText;
+                button.disabled = false;
+            }
+        } catch (error) {
+            console.error(error);
+            alert("System error.");
+            button.innerText = originalText;
+            button.disabled = false;
+        }
+    });
+});

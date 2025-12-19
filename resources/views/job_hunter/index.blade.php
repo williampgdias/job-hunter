@@ -47,6 +47,21 @@
                             {{ $app->job_description }}
                         </p>
                     </div>
+                    <div class="mt-4 flex gap-2">
+                        <button class="text-sm bg-slate-100 text-slate-600 px-3 py-1 rounded cursor-not-allowed opacity-50">View Details</button>
+
+                        @if($app->generated_letter)
+                        <button onclick="alert('Letter already generated!')" class="text-sm bg-green-100 text-green-700 px-3 py-1 rounded hover:bg-green-200 font-bold border border-green-200">
+                            ✅ Letter Ready
+                        </button>
+                        @else
+                        <button
+                            data-id="{{ $app->id }}"
+                            class="generate-btn text-sm bg-yellow-100 text-yellow-700 px-3 py-1 rounded hover:bg-yellow-200 font-bold border border-yellow-200 flex items-center gap-1 transition-all">
+                            ✨ Generate Letter
+                        </button>
+                        @endif
+                    </div>
                 </div>
                 @endforeach
                 @endif
